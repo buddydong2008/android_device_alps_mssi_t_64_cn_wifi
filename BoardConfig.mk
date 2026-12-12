@@ -154,4 +154,4 @@ TW_USE_TOOLBOX := true
 # 如果遇到编译 keymaster 相关报错，可以取消下面这行的注释
 PLATFORM_SECURITY_PATCH := 2099-12-31
 
-TW_EXTRA_LANGUAGES := false
+# TW_EXTRA_LANGUAGES 留空=只装英文（extra-languages 占 5.1MB 字体，加上就超 32MiB boot 分区）
