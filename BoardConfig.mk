@@ -47,6 +47,7 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 180
 # Set one of the following based on your target screen resolution:
 TW_THEME := portrait_hdpi
+TW_DEFAULT_LANGUAGE := zh_CN
 # Or alternatively:
 # TARGET_SCREEN_WIDTH := 1080
 # TARGET_SCREEN_HEIGHT := 1920
@@ -73,7 +74,7 @@ endif
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
-BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
+BOARD_BOOTIMAGE_PARTITION_SIZE := 98566144  # 94 MiB：本机 boot 分区已扩容，实测 blockdev --getsize64 两槽均 98566144
 BOARD_SUPER_PARTITION_SIZE := 9126805504 # TODO: Fix hardcoded value
 BOARD_SUPER_PARTITION_GROUPS := alps_dynamic_partitions
 BOARD_ALPS_DYNAMIC_PARTITIONS_PARTITION_LIST := \
@@ -154,4 +155,4 @@ TW_USE_TOOLBOX := true
 # 如果遇到编译 keymaster 相关报错，可以取消下面这行的注释
 PLATFORM_SECURITY_PATCH := 2099-12-31
 
-# TW_EXTRA_LANGUAGES 留空=只装英文（extra-languages 占 5.1MB 字体，加上就超 32MiB boot 分区）
+TW_EXTRA_LANGUAGES := true
