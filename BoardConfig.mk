@@ -47,7 +47,6 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 180
 # Set one of the following based on your target screen resolution:
 TW_THEME := portrait_hdpi
-TW_DEFAULT_LANGUAGE := zh_CN
 # Or alternatively:
 # TARGET_SCREEN_WIDTH := 1080
 # TARGET_SCREEN_HEIGHT := 1920
@@ -155,4 +154,4 @@ TW_USE_TOOLBOX := true
 # 如果遇到编译 keymaster 相关报错，可以取消下面这行的注释
 PLATFORM_SECURITY_PATCH := 2099-12-31
 
-TW_EXTRA_LANGUAGES := true
+TW_EXTRA_LANGUAGES := false
