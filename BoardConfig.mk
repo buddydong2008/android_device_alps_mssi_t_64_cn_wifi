@@ -47,6 +47,7 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 180
 # Set one of the following based on your target screen resolution:
 TW_THEME := portrait_hdpi
+TW_DEFAULT_LANGUAGE := zh_CN
 # Or alternatively:
 # TARGET_SCREEN_WIDTH := 1080
 # TARGET_SCREEN_HEIGHT := 1920
@@ -54,10 +55,10 @@ TW_THEME := portrait_hdpi
 # Kernel
 BOARD_BOOT_HEADER_VERSION := 2
 BOARD_KERNEL_BASE := 0x40078000
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 buildvariant=user
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 buildvariant=user ramoops.mem_address=0x4d010000 ramoops.mem_size=0xe0000 ramoops.pmsg_size=0x10000 ramoops.console_size=0x40000 console=tty0 legit_boot=1
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
-BOARD_KERNEL_IMAGE_NAME := Image
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 TARGET_KERNEL_CONFIG := mssi_t_64_cn_wifi_defconfig
 TARGET_KERNEL_SOURCE := kernel/alps/mssi_t_64_cn_wifi
@@ -140,7 +141,6 @@ LZMA_RAMDISK_TARGETS := boot
 
 # --- TWRP 极限瘦身套餐 ---
 # 剔除多国语言，只保留英文（测试能开机解密后，再考虑加回中文）
-TW_EXTRA_LANGUAGES := false
 # 禁用鼠标支持（平板触摸能用即可，不需要鼠标）
 TW_NO_MOUSE := true
 # 禁用 NTFS 和 exFAT 格式的 U盘支持（能省出大量驱动空间）
