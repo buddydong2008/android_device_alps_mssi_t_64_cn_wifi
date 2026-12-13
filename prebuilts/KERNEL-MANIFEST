@@ -1,0 +1,5 @@
+source_commit=p0b(003eeb251a36)+cp936+uas
+image_md5=87f39e0f52305cfe2c44a3821ad601ec
+image_size=12022873
+updated=2026-12-13T12:50:00Z
+built_on=kern/los-mt6768 4.19.191 aarch64-linux-gnu-gcc 11.4.0

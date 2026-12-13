@@ -48,6 +48,9 @@ TARGET_SCREEN_DENSITY := 180
 # Set one of the following based on your target screen resolution:
 TW_THEME := portrait_hdpi
 TW_DEFAULT_LANGUAGE := zh_CN
+# 背光：内核 /sys/class/leds/lcd-backlight，max_brightness 实测 2047
+TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
+TW_MAX_BRIGHTNESS := 2047
 # Or alternatively:
 # TARGET_SCREEN_WIDTH := 1080
 # TARGET_SCREEN_HEIGHT := 1920
@@ -145,11 +148,11 @@ LZMA_RAMDISK_TARGETS := boot
 # --- TWRP 极限瘦身套餐 ---
 # 剔除多国语言，只保留英文（测试能开机解密后，再考虑加回中文）
 # 禁用鼠标支持（平板触摸能用即可，不需要鼠标）
-TW_NO_MOUSE := true
+# TW_NO_MOUSE := true   # K107: 恢复 USB 鼠标（内核 USB_HID=y）
 # 禁用 NTFS 和 exFAT 格式的 U盘支持（能省出大量驱动空间）
 TW_INCLUDE_NTFS_3G := false
-TW_NO_EXFAT_FUSE := true
-TW_NO_EXFAT := true
+# TW_NO_EXFAT_FUSE := true   # K107: 内核 exfat=y，改用内核原生 exFAT
+# TW_NO_EXFAT := true
 # 禁用内置的 Python 和 Nano 编辑器
 TW_EXCLUDE_PYTHON := true
 # 使用体积更小的 toybox 替代臃肿工具
