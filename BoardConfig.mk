@@ -162,3 +162,6 @@ TW_USE_TOOLBOX := true
 PLATFORM_SECURITY_PATCH := 2099-12-31
 
 TW_EXTRA_LANGUAGES := true
+
+# K109: expose super logical partitions in backup/mount
+TW_INCLUDE_LOGICAL := true
